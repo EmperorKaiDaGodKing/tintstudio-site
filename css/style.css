@@ -15,12 +15,26 @@ header {
 main {
     padding: 20px;
 }
+.about {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.about h2 {
+    color: #000;
+}
+.contact {
+    background-color: #e2e2e2;
+    padding: 20px;
+    border-radius: 8px;
+}
 footer {
     background: #222;
     color: #fff;
     text-align: center;
     padding: 10px;
-    position: fixed;
+    position: relative;
     bottom: 0;
     width: 100%;
 }
