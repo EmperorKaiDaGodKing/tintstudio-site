@@ -2,7 +2,6 @@ body {
   font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
-  line-height: 1.6;
   background-color: #f4f4f4;
   color: #333;
 }
@@ -37,20 +36,24 @@ header {
 main {
   padding: 20px;
 }
-.about, .contact, .gallery {
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.gallery-item {
   background-color: #fff;
-  padding: 20px;
-  margin-bottom: 20px;
+  padding: 10px;
   border-radius: 8px;
+  text-align: center;
+}
+.gallery-item img {
+  width: 100%;
+  border-radius: 5px;
 }
 footer {
   background: #222;
   color: #fff;
   text-align: center;
   padding: 10px;
-}
-.insta-frame {
-  width: 100%;
-  height: 600px;
-  border: none;
 }
