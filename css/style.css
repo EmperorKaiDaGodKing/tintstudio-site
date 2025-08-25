@@ -28,7 +28,7 @@ nav ul li a:hover {
   background-color: #333;
 }
 header {
-  background: #000;
+  background: orange; /* or use: background: #ff9800; for a deeper orange */
   color: #fff;
   padding: 20px;
   text-align: center;
