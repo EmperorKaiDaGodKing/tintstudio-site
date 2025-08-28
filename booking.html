@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking & Scheduling – Tint Studio LA</title>
+  <style>
+    body {
+      background: #6b6e74;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    nav {
+      background: #111;
+      padding: 1em 0;
+      text-align: center;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 1.5em;
+      font-size: 1.1em;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: orange;
+      text-decoration: underline;
+    }
+    header {
+      background: orange;
+      text-align: center;
+      padding: 2em 0 1em 0;
+      margin-bottom: 2em;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.3em;
+      letter-spacing: 0.12em;
+      color: #fff;
+      text-shadow: 1px 1px 8px #222;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 40vh;
+      padding-bottom: 4em;
+    }
+    .booking-form-container {
+      max-width: 540px;
+      width: 100%;
+      background: rgba(0,0,0,0.22);
+      border-radius: 1em;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      padding: 2em;
+      margin: 2em 0;
+    }
+    .booking-form-container h2 {
+      margin-top: 0;
+      font-size: 2em;
+      margin-bottom: 1em;
+      text-align: center;
+      color: orange;
+      text-shadow: 1px 1px 6px #222;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2em;
+    }
+    label {
+      font-size: 1.1em;
+      margin-bottom: 0.3em;
+      color: #fff;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+    }
+    input, textarea, select {
+      padding: 0.8em;
+      border-radius: 6px;
+      border: none;
+      font-size: 1em;
+      background: #222;
+      color: #fff;
+      outline: none;
+      margin-bottom: 0.2em;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    }
+    input[type="date"], input[type="time"] {
+      color: #666;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 56px;
+    }
+    button {
+      padding: 0.9em 1.5em;
+      border-radius: 8px;
+      border: none;
+      background: orange;
+      color: #fff;
+      font-size: 1.2em;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      margin-top: 0.5em;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.13);
+      transition: background 0.18s;
+    }
+    button:hover {
+      background: #ffb347;
+    }
+    .disclaimer {
+      font-size: 1em;
+      color: #bbb;
+      text-align: center;
+      margin-top: 2em;
+    }
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 1em 0;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.3em; }
+      .booking-form-container { padding: 1em; }
+      .booking-form-container h2 { font-size: 1.4em; }
+      label, input, textarea, select { font-size: 0.98em; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html">Booking and Scheduling</a>
+  </nav>
+  <header>
+    <h1>Booking & Scheduling</h1>
+  </header>
+  <main>
+    <section class="booking-form-container">
+      <h2>Step 1: Schedule Your Walk-Through or Get a Quote</h2>
+      <form>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="you@email.com">
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="(555) 555-5555">
+
+        <label for="date">Preferred Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="time">Preferred Time</label>
+        <input type="time" id="time" name="time" required>
+
+        <label for="location">Location/Address</label>
+        <input type="text" id="location" name="location" required placeholder="Service address">
+
+        <label for="notes">Anything we should know?</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Details, access notes, requests…"></textarea>
+
+        <button type="submit">Request Walk-Through / Quote</button>
+      </form>
+      <div class="disclaimer">
+        We’ll contact you to confirm your appointment and provide a quote.<br>
+        Your info is private and never shared.
+      </div>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 Tint Studio LA
+  </footer>
+</body>
+</html>
