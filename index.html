@@ -49,25 +49,15 @@
     header {
       background: orange;
       text-align: center;
-      padding: 0;
+      padding: 2em 0 1em 0;
       margin-bottom: 2em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 50vh;
-      min-height: 320px;
     }
     header h1 {
-      margin: 0 auto;
-      font-size: 7vw; /* Responsive font size, will scale with viewport */
-      font-weight: bold;
+      margin: 0;
+      font-size: 2.8em;
       letter-spacing: 0.12em;
       color: #fff;
-      text-shadow: 1px 1px 18px #222;
-      line-height: 1.1;
-      width: 100%;
-      text-align: center;
-      /* If you want fixed font size instead, use: font-size: 6em; */
+      text-shadow: 1px 1px 8px #222;
     }
     main {
       display: flex;
@@ -78,13 +68,35 @@
       padding-bottom: 4em;
     }
     .about {
-      max-width: 600px;
+      max-width: 800px;
       text-align: center;
       padding: 2em 1em 1em 1em;
       background: rgba(0,0,0,0.25);
       border-radius: 1em;
       box-shadow: 0 4px 24px rgba(0,0,0,0.15);
       margin-bottom: 2em;
+    }
+    .about h2 {
+      font-size: 4vw;    /* Large, responsive heading */
+      font-weight: bold;
+      margin-bottom: 1em;
+      letter-spacing: 0.09em;
+      text-shadow: 1px 1px 6px #222;
+    }
+    .about p, .about b {
+      font-size: 2.5vw;  /* Large, responsive paragraph */
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+    }
+    @media (max-width: 900px) {
+      .about h2 { font-size: 6vw; }
+      .about p, .about b { font-size: 4vw; }
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.7em; }
+      .about { padding: 1em 0.5em; }
+      .about h2 { font-size: 8vw; }
+      .about p, .about b { font-size: 6vw; }
     }
     .watermark {
       margin-top: 1em;
@@ -105,21 +117,6 @@
       width: 100%;
       bottom: 0;
       z-index: 2;
-    }
-    @media (max-width: 900px) {
-      header {
-        height: 36vh;
-        min-height: 150px;
-      }
-      header h1 { font-size: 10vw; }
-    }
-    @media (max-width: 600px) {
-      header {
-        height: 26vh;
-        min-height: 72px;
-      }
-      header h1 { font-size: 13vw; }
-      .about { padding: 1em 0.5em; }
     }
   </style>
 </head>
