@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking & Scheduling - Tint Studio</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html">Booking & Scheduling</a>
+  </nav>
+  <header>
+    <h1>Booking & Scheduling</h1>
+    <p>Request a Quote, Walk-Through, or Site Visit</p>
+  </header>
+  <main>
+    <form 
+      action="mailto:tintstudio@verizon.net"
+      method="POST"
+      enctype="text/plain"
+      class="booking-form"
+    >
+      <label>Name:<input type="text" name="name" required></label>
+      <label>Email:<input type="email" name="email" required></label>
+      <label>Phone:<input type="tel" name="phone" required></label>
+      <label>Site Address:<input type="text" name="address" required></label>
+      <label>Date:<input type="date" name="date" required></label>
+      <label>Time:<input type="time" name="time" required></label>
+      <label>Project Details:<textarea name="details"></textarea></label>
+      <button type="submit">Request Walk-Through/Quote</button>
+    </form>
+    <!-- For more advanced email handling, set up Formspree or similar -->
+  </main>
+  <footer>
+    &copy; 2017 Tint Studio
+  </footer>
+</body>
+</html>
