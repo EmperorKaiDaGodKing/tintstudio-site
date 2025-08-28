@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Tint Studio LA</title>
+  <title>Tint Studio LA – Gallery</title>
   <style>
     body {
       background: #6b6e74;
@@ -11,22 +11,6 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-    }
-    .bg-image-wrapper {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      z-index: 0;
-      border: 12px solid #6b6e74;
-      box-sizing: border-box;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      overflow: hidden;
-      background: url('images/window_tint_demo.jpeg') center center/cover no-repeat;
-    }
-    .content {
-      position: relative;
-      z-index: 1;
     }
     nav {
       background: #111;
@@ -54,59 +38,56 @@
     }
     header h1 {
       margin: 0;
-      font-size: 2.8em;
+      font-size: 2.5em;
       letter-spacing: 0.12em;
       color: #fff;
       text-shadow: 1px 1px 8px #222;
     }
-    main {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 40vh;
-      padding-bottom: 4em;
-    }
-    .about {
-      max-width: 800px;
-      text-align: center;
-      padding: 2em 1em 1em 1em;
-      background: rgba(0,0,0,0.25);
-      border-radius: 1em;
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto 2em auto;
+      padding: 2em;
+      background: rgba(0,0,0,0.18);
+      border-radius: 2em;
       box-shadow: 0 4px 24px rgba(0,0,0,0.15);
-      margin-bottom: 2em;
     }
-    .about h2 {
-      font-size: 4vw;    /* Large, responsive heading */
-      font-weight: bold;
-      margin-bottom: 1em;
-      letter-spacing: 0.09em;
-      text-shadow: 1px 1px 6px #222;
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: #444;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      aspect-ratio: 1/1;
+      transition: transform 0.2s;
     }
-    .about p, .about b {
-      font-size: 2.5vw;  /* Large, responsive paragraph */
-      line-height: 1.5;
-      letter-spacing: 0.04em;
+    .gallery-item:hover {
+      transform: scale(1.04);
+      z-index: 2;
     }
-    @media (max-width: 900px) {
-      .about h2 { font-size: 6vw; }
-      .about p, .about b { font-size: 4vw; }
+    .gallery-item img {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      border-radius: 8px;
+      object-fit: cover;
+      opacity: 0.98;
     }
-    @media (max-width: 600px) {
-      header h1 { font-size: 1.7em; }
-      .about { padding: 1em 0.5em; }
-      .about h2 { font-size: 8vw; }
-      .about p, .about b { font-size: 6vw; }
-    }
-    .watermark {
-      margin-top: 1em;
-      width: 100%;
+    .placeholder {
+      color: #bbb;
+      font-size: 2em;
+      font-style: italic;
       text-align: center;
-      font-size: 1.45em;
-      color: rgba(255,255,255,0.38);
-      font-weight: bold;
+      padding: 2em 1em;
       pointer-events: none;
-      text-shadow: 1px 1px 8px #111;
+      user-select: none;
     }
     footer {
       background: #111;
@@ -116,36 +97,58 @@
       position: fixed;
       width: 100%;
       bottom: 0;
-      z-index: 2;
+    }
+    @media (max-width: 900px) {
+      .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 16px;
+        padding: 1em;
+      }
+      .gallery-item { min-height: 160px; }
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.3em; }
+      .gallery-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(8, 1fr);
+        gap: 8px;
+        padding: 0.5em;
+      }
+      .gallery-item { min-height: 110px; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-image-wrapper"></div>
-  <div class="content">
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="contact.html">Contact</a>
-      <a href="booking.html">Booking and Scheduling</a>
-    </nav>
-    <header>
-      <h1>Tint Studio LA</h1>
-    </header>
-    <main>
-      <section class="about">
-        <h2>About Tint Studio LA</h2>
-        <p>
-          Welcome to Tint Studio LA — Southern California’s trusted window tinting experts.<br>
-          We bring professional installation, privacy, heat reduction, and custom visual solutions to your home, business, or vehicle.<br>
-          <b>Quality, care, and craftsmanship in every job.</b>
-        </p>
-        <div class="watermark">Tint Studio LA</div>
-      </section>
-    </main>
-    <footer>
-      &copy; 2025 Tint Studio LA
-    </footer>
-  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="booking.html">Booking and Scheduling</a>
+  </nav>
+  <header>
+    <h1>Gallery</h1>
+  </header>
+  <main>
+    <section class="gallery-container">
+      <div class="gallery-item">
+        <img src="images/IMG_6715.jpeg" alt="Tint Studio LA Gallery 1">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_6716.jpeg" alt="Tint Studio LA Gallery 2">
+      </div>
+      <div class="gallery-item">
+        <img src="images/IMG_7104.jpeg" alt="Tint Studio LA Gallery 3">
+      </div>
+      <div class="gallery-item placeholder">Add More</div>
+      <div class="gallery-item placeholder">Add More</div>
+      <div class="gallery-item placeholder">Add More</div>
+      <div class="gallery-item placeholder">Add More</div>
+      <div class="gallery-item placeholder">Add More</div>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 Tint Studio LA
+  </footer>
 </body>
 </html>
