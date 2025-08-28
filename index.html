@@ -6,10 +6,25 @@
   <style>
     body {
       background: #6b6e74;
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
       margin: 0;
       padding: 0;
+      min-height: 100vh;
+    }
+    .bg-image-wrapper {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0;
+      border: 12px solid #6b6e74;
+      box-sizing: border-box;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      background: url('images/window_tint_demo.jpeg') center center/cover no-repeat;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
     }
     nav {
       background: #111;
@@ -59,36 +74,8 @@
       box-shadow: 0 4px 24px rgba(0,0,0,0.15);
       margin-bottom: 2em;
     }
-    .image-container {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: calc(100vw - 240px); /* 120px left, 120px right */
-      max-width: calc(100vw - 240px);
-      height: calc(100vh - 340px); /* 120px top, 120px bottom + room for nav/header/footer */
-      max-height: calc(100vh - 340px);
-      margin: 0 auto 2em auto;
-      background: #6b6e74;
-      border-radius: 18px;
-      overflow: hidden;
-      box-sizing: border-box;
-    }
-    .tint-image {
-      display: block;
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      opacity: 0.9;
-      border-radius: 16px;
-      filter: grayscale(18%) blur(0.5px);
-      box-shadow: 0 2px 18px rgba(0,0,0,0.25);
-      margin: auto;
-    }
     .watermark {
-      position: absolute;
-      left: 0; right: 0; bottom: 24px;
+      margin-top: 1em;
       width: 100%;
       text-align: center;
       font-size: 1.45em;
@@ -105,56 +92,40 @@
       position: fixed;
       width: 100%;
       bottom: 0;
-    }
-    @media (max-width: 900px) {
-      .image-container {
-        width: calc(100vw - 48px);
-        max-width: calc(100vw - 48px);
-        height: calc(60vw);
-        max-height: 60vw;
-        margin: 0 auto 1em auto;
-      }
-      .tint-image { max-width: 98vw; max-height: 60vw;}
+      z-index: 2;
     }
     @media (max-width: 600px) {
       header h1 { font-size: 1.7em; }
       .about { padding: 1em 0.5em; }
-      .image-container {
-        width: 98vw;
-        height: auto;
-        max-width: 98vw;
-        max-height: 60vw;
-      }
-      .tint-image { max-width: 96vw;}
     }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="contact.html">Contact</a>
-    <a href="booking.html">Booking and Scheduling</a>
-  </nav>
-  <header>
-    <h1>Tint Studio LA</h1>
-  </header>
-  <main>
-    <section class="about">
-      <h2>About Tint Studio LA</h2>
-      <p>
-        Welcome to Tint Studio LA — Southern California’s trusted window tinting experts.<br>
-        We bring professional installation, privacy, heat reduction, and custom visual solutions to your home, business, or vehicle.<br>
-        <b>Quality, care, and craftsmanship in every job.</b>
-      </p>
-    </section>
-    <div class="image-container">
-      <img src="images/window_tint_demo.jpeg" alt="Window tinting in action" class="tint-image">
-      <div class="watermark">Tint Studio LA</div>
-    </div>
-  </main>
-  <footer>
-    &copy; 2025 Tint Studio LA
-  </footer>
+  <div class="bg-image-wrapper"></div>
+  <div class="content">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="booking.html">Booking and Scheduling</a>
+    </nav>
+    <header>
+      <h1>Tint Studio LA</h1>
+    </header>
+    <main>
+      <section class="about">
+        <h2>About Tint Studio LA</h2>
+        <p>
+          Welcome to Tint Studio LA — Southern California’s trusted window tinting experts.<br>
+          We bring professional installation, privacy, heat reduction, and custom visual solutions to your home, business, or vehicle.<br>
+          <b>Quality, care, and craftsmanship in every job.</b>
+        </p>
+        <div class="watermark">Tint Studio LA</div>
+      </section>
+    </main>
+    <footer>
+      &copy; 2025 Tint Studio LA
+    </footer>
+  </div>
 </body>
 </html>
